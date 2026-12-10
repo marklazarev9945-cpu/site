@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Карман — безопасная подработка 14+</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #FFF8E7;
+    --orange: #F97316;
+    --orange-dark: #EA580C;
+    --lime: #84CC16;
+    --lime-dark: #65A30D;
+    --text: #2D1B0E;
+    --text-muted: #6B5744;
+    --card: #FFFFFF;
+    --shadow: 0 10px 30px rgba(249, 115, 22, 0.12);
+    --shadow-hover: 0 20px 50px rgba(249, 115, 22, 0.2);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Unbounded', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* HEADER */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 248, 231, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45, 27, 14, 0.06);
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 20px;
+  }
+
+  .logo-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--orange), #FB923C);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 16px rgba(249, 115, 22, 0.35);
+  }
+
+  .nav-badge {
+    display: none;
+    background: var(--lime);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .nav-badge { display: inline-flex; }
+  }
+
+  /* HERO */
+  .hero {
+    padding: 60px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(249, 115, 22, 0.15), transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -150px;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle, rgba(132, 204, 22, 0.15), transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    box-shadow: var(--shadow);
+    margin-bottom: 28px;
+  }
+
+  .hero-tag .dot {
+    width: 8px;
+    height: 8px;
+    background: var(--lime);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.3); }
+  }
+
+  h1 {
+    font-size: clamp(32px, 7vw, 64px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+  }
+
+  h1 .highlight {
+    background: linear-gradient(135deg, var(--orange), #FB923C);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: clamp(15px, 2.5vw, 18px);
+    color: var(--text-muted);
+    max-width: 560px;
+    margin: 0 auto 40px;
+    font-weight: 400;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: white;
+    border: none;
+    padding: 20px 36px;
+    border-radius: 20px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(249, 115, 22, 0.4);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+    transition: left 0.6s ease;
+  }
+
+  .cta-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(249, 115, 22, 0.5);
+  }
+
+  .cta-btn:hover::before {
+    left: 100%;
+  }
+
+  .cta-btn:active {
+    transform: translateY(-1px);
+  }
+
+  .cta-btn .arrow {
+    font-size: 20px;
+    transition: transform 0.25s ease;
+  }
+
+  .cta-btn:hover .arrow {
+    transform: translateX(4px);
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  /* TRUST SECTION */
+  .trust {
+    padding: 60px 0;
+  }
+
+  .section-title {
+    text-align: center;
+    font-size: clamp(24px, 5vw, 40px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+
+  .section-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 15px;
+    max-width: 500px;
+    margin: 0 auto 48px;
+  }
+
+  .trust-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  @media (min-width: 768px) {
+    .trust-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .trust-card {
+    background: var(--card);
+    border-radius: 24px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .trust-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--orange), var(--lime));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+
+  .trust-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-hover);
+  }
+
+  .trust-card:hover::before {
+    transform: scaleX(1);
+  }
+
+  .trust-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .trust-card:nth-child(1) .trust-icon { background: rgba(249, 115, 22, 0.12); }
+  .trust-card:nth-child(2) .trust-icon { background: rgba(132, 204, 22, 0.15); }
+  .trust-card:nth-child(3) .trust-icon { background: rgba(249, 115, 22, 0.12); }
+
+  .trust-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .trust-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  /* ===== CALCULATOR ===== */
+  .calculator {
+    padding: 60px 0;
+  }
+
+  .calc-card {
+    background: var(--card);
+    border-radius: 32px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .calc-card::before {
+    content: '🧮';
+    position: absolute;
+    top: -30px;
+    right: -20px;
+    font-size: 140px;
+    opacity: 0.08;
+    transform: rotate(15deg);
+    pointer-events: none;
+  }
+
+  .calc-header {
+    text-align: center;
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .calc-header h2 {
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .calc-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .calc-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    position: relative;
+  }
+
+  .calc-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .calc-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .calc-label .label-text {
+    color: var(--text);
+  }
+
+  .calc-label .label-value {
+    background: rgba(249, 115, 22, 0.12);
+    color: var(--orange);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .calc-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    background: #F3E8D2;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .calc-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.45);
+    border: 3px solid white;
+    transition: transform 0.2s ease;
+  }
+
+  .calc-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  .calc-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.45);
+    border: 3px solid white;
+  }
+
+  .calc-type {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .calc-type {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .type-btn {
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 14px 8px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Unbounded', sans-serif;
+  }
+
+  .type-btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .type-btn.active {
+    background: white;
+    border-color: var(--orange);
+    box-shadow: 0 6px 18px rgba(249, 115, 22, 0.2);
+  }
+
+  .type-btn .t-emoji {
+    font-size: 24px;
+  }
+
+  .type-btn .t-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .type-btn .t-rate {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .calc-result {
+    margin-top: 28px;
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(132, 204, 22, 0.08));
+    border-radius: 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .calc-total-label {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+
+  .calc-total {
+    font-size: clamp(32px, 7vw, 48px);
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: transform 0.2s ease;
+  }
+
+  .calc-total.bump {
+    transform: scale(1.08);
+  }
+
+  .calc-goals {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .goal-chip {
+    background: white;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(45, 27, 14, 0.06);
+    animation: chipIn 0.3s ease;
+  }
+
+  @keyframes chipIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .goal-chip .g-emoji {
+    font-size: 14px;
+  }
+
+  /* ===== QUIZ ===== */
+  .quiz {
+    padding: 60px 0;
+  }
+
+  .quiz-card {
+    background: var(--card);
+    border-radius: 32px;
+    padding: 32px 24px;
+    box-shadow: var(--shadow);
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .quiz-header h2 {
+    font-size: clamp(22px, 4.5vw, 32px);
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .quiz-header p {
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .quiz-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  .quiz-progress .step {
+    flex: 1;
+    height: 6px;
+    background: #F3E8D2;
+    border-radius: 999px;
+    overflow: hidden;
+    transition: background 0.3s ease;
+  }
+
+  .quiz-progress .step.done {
+    background: linear-gradient(90deg, var(--orange), var(--lime));
+  }
+
+  .quiz-progress .step.active {
+    background: linear-gradient(90deg, var(--orange), #FB923C);
+  }
+
+  .quiz-question {
+    display: none;
+    animation: qFade 0.4s ease;
+  }
+
+  .quiz-question.active {
+    display: block;
+  }
+
+  @keyframes qFade {
+    from { opacity: 0; transform: translateX(12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .q-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+
+  .q-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .q-option {
+    background: var(--bg);
+    border: 2px solid transparent;
+    border-radius: 16px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Unbounded', sans-serif;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .q-option:hover {
+    background: white;
+    transform: translateX(4px);
+    box-shadow: 0 4px 14px rgba(249, 115, 22, 0.12);
+  }
+
+  .q-option:active {
+    transform: translateX(2px);
+  }
+
+  .q-option .q-emoji {
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .quiz-result {
+    display: none;
+    text-align: center;
+    padding: 16px 0;
+    animation: qFade 0.5s ease;
+  }
+
+  .quiz-result.active {
+    display: block;
+  }
+
+  .result-emoji {
+    font-size: 72px;
+    margin-bottom: 12px;
+    display: inline-block;
+    animation: resultBounce 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes resultBounce {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+  }
+
+  .result-title {
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+
+  .result-desc {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+    line-height: 1.5;
+  }
+
+  .result-rate {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+    color: white;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+  }
+
+  .quiz-restart {
+    background: transparent;
+    border: 2px solid var(--text);
+    color: var(--text);
+    padding: 12px 24px;
+    border-radius: 14px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .quiz-restart:hover {
+    background: var(--text);
+    color: white;
+  }
+
+  /* JOBS SECTION */
+  .jobs {
+    padding: 60px 0 80px;
+  }
+
+  .jobs-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  @media (min-width: 768px) {
+    .jobs-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .job-card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+
+  .job-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
+    border-color: rgba(249, 115, 22, 0.2);
+  }
+
+  .job-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .job-emoji {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(249, 115, 22, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+  }
+
+  .job-badge {
+    background: var(--lime);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+  }
+
+  .job-title {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .job-company {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .job-chip {
+    background: var(--bg);
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .job-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(45, 27, 14, 0.1);
+  }
+
+  .job-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  .job-price span {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .job-apply {
+    background: var(--text);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 12px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .job-apply:hover {
+    background: var(--orange);
+    transform: scale(1.05);
+  }
+
+  /* CTA BOTTOM */
+  .cta-bottom {
+    padding: 60px 0 80px;
+  }
+
+  .cta-box {
+    background: linear-gradient(135deg, var(--orange), #FB923C);
+    border-radius: 32px;
+    padding: 48px 28px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(249, 115, 22, 0.3);
+  }
+
+  .cta-box::before {
+    content: '💸';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    font-size: 140px;
+    opacity: 0.15;
+    transform: rotate(15deg);
+  }
+
+  .cta-box h2 {
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 800;
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-box p {
+    font-size: 15px;
+    margin-bottom: 28px;
+    opacity: 0.95;
+    position: relative;
+  }
+
+  .cta-box .cta-btn {
+    background: white;
+    color: var(--orange);
+    position: relative;
+  }
+
+  .cta-box .cta-btn:hover {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 40px 0;
+    text-align: center;
+    border-top: 1px solid rgba(45, 27, 14, 0.08);
+  }
+
+  footer p {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .footer-note {
+    margin-top: 8px;
+    font-size: 11px;
+    opacity: 0.7;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45, 27, 14, 0.5);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  @media (min-width: 768px) {
+    .modal-overlay {
+      align-items: center;
+    }
+  }
+
+  .modal {
+    background: var(--bg);
+    border-radius: 28px 28px 0 0;
+    width: 100%;
+    max-width: 520px;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 28px 24px;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @media (min-width: 768px) {
+    .modal {
+      border-radius: 28px;
+      transform: translateY(30px) scale(0.96);
+    }
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+
+  .modal-title {
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .modal-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    background: white;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s ease;
+  }
+
+  .modal-close:hover {
+    transform: rotate(90deg);
+  }
+
+  .modal-location {
+    background: white;
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal-location .pin {
+    font-size: 22px;
+  }
+
+  .modal-location .loc-text {
+    flex: 1;
+  }
+
+  .modal-location .loc-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .modal-location .loc-value {
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .modal-jobs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .modal-job {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.08);
+    transition: transform 0.2s ease;
+    cursor: pointer;
+  }
+
+  .modal-job:hover {
+    transform: translateX(4px);
+  }
+
+  .modal-job .memoji {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: rgba(249, 115, 22, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+
+  .modal-job .minfo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .modal-job .mtitle {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .modal-job .mdist {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+
+  .modal-job .mprice {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .modal-note {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(132, 204, 22, 0.12);
+    border-radius: 14px;
+    font-size: 12px;
+    color: var(--text);
+    line-height: 1.5;
+    font-weight: 500;
+  }
+
+  /* ANIMATIONS */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Floating stickers */
+  .sticker {
+    position: absolute;
+    font-size: 40px;
+    opacity: 0.5;
+    animation: float 6s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sticker-1 { top: 20%; left: 5%; animation-delay: 0s; }
+  .sticker-2 { top: 60%; right: 8%; animation-delay: 2s; }
+  .sticker-3 { bottom: 15%; left: 10%; animation-delay: 4s; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+  }
+
+  @media (max-width: 640px) {
+    .sticker { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <nav class="nav">
+      <div class="logo">
+        <div class="logo-icon">💼</div>
+        <span>Карман</span>
+      </div>
+      <span class="nav-badge">14+ безопасно</span>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="sticker sticker-1">🎮</div>
+  <div class="sticker sticker-2">🍊</div>
+  <div class="sticker sticker-3">⚡</div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span>Проверенные вакансии рядом с тобой</span>
+      </div>
+
+      <h1>
+        Заработай на <span class="highlight">ПК или игру</span><br>
+        за выходные
+      </h1>
+
+      <p class="hero-sub">
+        Только проверенные работодатели. Деньги — сразу на карту после смены. Без скама и «оплаты опытом».
+      </p>
+
+      <button class="cta-btn" id="mainCta">
+        <span>📍 Найти подработку рядом</span>
+        <span class="arrow">→</span>
+      </button>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-value">14+</div>
+          <div class="stat-label">возраст</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">от 300₽/ч</div>
+          <div class="stat-label">честные ставки</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">24ч</div>
+          <div class="stat-label">выплата после смены</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust" id="trust">
+  <div class="container">
+    <h2 class="section-title fade-in">Почему можно доверять</h2>
+    <p class="section-sub fade-in">Мы проверяем каждого работодателя, чтобы ты не тратил время на сомнительные предложения</p>
+
+    <div class="trust-grid">
+      <div class="trust-card fade-in">
+        <div class="trust-icon">🛡️</div>
+        <h3>Бейдж «Проверено нами»</h3>
+        <p>У каждой вакансии — бейдж с пояснением, что именно мы проверили: документы, адрес, реальные отзывы. Никаких анонимов.</p>
+      </div>
+
+      <div class="trust-card fade-in">
+        <div class="trust-icon">💰</div>
+        <h3>Гарантия выплаты</h3>
+        <p>Деньги замораживаются у сервиса и уходят тебе на карту сразу после выполнения. Работодатель не может «забыть» заплатить.</p>
+      </div>
+
+      <div class="trust-card fade-in">
+        <div class="trust-icon">⭐</div>
+        <h3>Рейтинг до регистрации</h3>
+        <p>Отзывы других подростков и рейтинг работодателя видны сразу. Не нужно сливать данные, чтобы понять — стоит ли связываться.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CALCULATOR ===== -->
+<section class="calculator">
+  <div class="container">
+    <div class="calc-card fade-in">
+      <div class="calc-header">
+        <h2>Посчитай свой заработок</h2>
+        <p>Подвигай ползунки — посмотри, сколько реально можно заработать за месяц</p>
+      </div>
+
+      <div class="calc-controls">
+        <div class="calc-field">
+          <div class="calc-label">
+            <span class="label-text">⏱ Часов в день</span>
+            <span class="label-value" id="hoursValue">3 часа</span>
+          </div>
+          <input type="range" class="calc-slider" id="hoursSlider" min="1" max="8" value="3" step="1">
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-label">
+            <span class="label-text">📅 Дней в месяц</span>
+            <span class="label-value" id="daysValue">4 дня</span>
+          </div>
+          <input type="range" class="calc-slider" id="daysSlider" min="1" max="12" value="4" step="1">
+        </div>
+
+        <div class="calc-field">
+          <div class="calc-label">
+            <span class="label-text">💼 Тип подработки</span>
+          </div>
+          <div class="calc-type" id="typeGroup">
+            <button class="type-btn active" data-type="leaf" data-rate="400">
+              <span class="t-emoji">📄</span>
+              <span class="t-name">Листовки</span>
+              <span class="t-rate">400 ₽/ч</span>
+            </button>
+            <button class="type-btn" data-type="courier" data-rate="350">
+              <span class="t-emoji">🛒</span>
+              <span class="t-name">Курьер</span>
+              <span class="t-rate">350 ₽/ч</span>
+            </button>
+            <button class="type-btn" data-type="dog" data-rate="500">
+              <span class="t-emoji">🐕</span>
+              <span class="t-name">Выгул</span>
+              <span class="t-rate">500 ₽/ч</span>
+            </button>
+            <button class="type-btn" data-type="shop" data-rate="350">
+              <span class="t-emoji">📦</span>
+              <span class="t-name">Магазин</span>
+              <span class="t-rate">350 ₽/ч</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div class="calc-total-label">Твой заработок за месяц</div>
+        <div class="calc-total" id="calcTotal">4 800 ₽</div>
+        <div class="calc-goals" id="calcGoals"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section class="quiz">
+  <div class="container">
+    <div class="quiz-card fade-in">
+      <div class="quiz-header">
+        <h2>Какая подработка тебе подходит?</h2>
+        <p>Ответь на 3 вопроса — получи персональную рекомендацию</p>
+      </div>
+
+      <div class="quiz-progress" id="quizProgress">
+        <div class="step active"></div>
+        <div class="step"></div>
+        <div class="step"></div>
+      </div>
+
+      <!-- Question 1 -->
+      <div class="quiz-question active" data-step="1">
+        <div class="q-title">1. Сколько времени готов тратить?</div>
+        <div class="q-options">
+          <button class="q-option" data-scores='{"social":2,"tech":1}'>
+            <span class="q-emoji">🕐</span>
+            <span>3–5 часов в неделю</span>
+          </button>
+          <button class="q-option" data-scores='{"active":2,"caring":1}'>
+            <span class="q-emoji">☀️</span>
+            <span>Полдня в выходные</span>
+          </button>
+          <button class="q-option" data-scores='{"active":2,"tech":1}'>
+            <span class="q-emoji">📚</span>
+            <span>Каждый день после школы</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question 2 -->
+      <div class="quiz-question" data-step="2">
+        <div class="q-title">2. Что тебе ближе по духу?</div>
+        <div class="q-options">
+          <button class="q-option" data-scores='{"social":3}'>
+            <span class="q-emoji">🗣️</span>
+            <span>Общение с людьми</span>
+          </button>
+          <button class="q-option" data-scores='{"active":3}'>
+            <span class="q-emoji">🏃</span>
+            <span>Движение и улица</span>
+          </button>
+          <button class="q-option" data-scores='{"caring":3}'>
+            <span class="q-emoji">🤝</span>
+            <span>Помощь другим</span>
+          </button>
+          <button class="q-option" data-scores='{"tech":3}'>
+            <span class="q-emoji">🔧</span>
+            <span>Работа руками и с техникой</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Question 3 -->
+      <div class="quiz-question" data-step="3">
+        <div class="q-title">3. Что для тебя важнее всего?</div>
+        <div class="q-options">
+          <button class="q-option" data-scores='{"active":2,"social":1}'>
+            <span class="q-emoji">💸</span>
+            <span>Быстрые деньги сразу</span>
+          </button>
+          <button class="q-option" data-scores='{"tech":2,"social":1}'>
+            <span class="q-emoji">📈</span>
+            <span>Опыт для портфолио</span>
+          </button>
+          <button class="q-option" data-scores='{"caring":2,"active":1}'>
+            <span class="q-emoji">🎯</span>
+            <span>Гибкий график</span>
+          </button>
+          <button class="q-option" data-scores='{"caring":3}'>
+            <span class="q-emoji">🏠</span>
+            <span>Работа рядом с домом</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result -->
+      <div class="quiz-result" id="quizResult">
+        <div class="result-emoji" id="resultEmoji">🎯</div>
+        <div class="result-title" id="resultTitle">Твой тип</div>
+        <div class="result-desc" id="resultDesc">Описание</div>
+        <div class="result-rate" id="resultRate">от 0 ₽/ч</div>
+        <br>
+        <button class="quiz-restart" id="quizRestart">Пройти ещё раз</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="jobs">
+  <div class="container">
+    <h2 class="section-title fade-in">Что можно делать уже сейчас</h2>
+    <p class="section-sub fade-in">Примеры вакансий — реальный список появится после выбора города</p>
+
+    <div class="jobs-list">
+      <div class="job-card fade-in">
+        <div class="job-top">
+          <div class="job-emoji">📄</div>
+          <span class="job-badge">✓ Проверено</span>
+        </div>
+        <div>
+          <div class="job-title">Раздать листовки у метро</div>
+          <div class="job-company">Кофейня «Зерно»</div>
+        </div>
+        <div class="job-meta">
+          <span class="job-chip">📍 15 мин от дома</span>
+          <span class="job-chip">⏱ 3 часа</span>
+          <span class="job-chip">📅 суббота</span>
+        </div>
+        <div class="job-bottom">
+          <div class="job-price">1 200 ₽ <span>за смену</span></div>
+          <button class="job-apply">Откликнуться</button>
+        </div>
+      </div>
+
+      <div class="job-card fade-in">
+        <div class="job-top">
+          <div class="job-emoji">🛒</div>
+          <span class="job-badge">✓ Проверено</span>
+        </div>
+        <div>
+          <div class="job-title">Курьер мелких посылок</div>
+          <div class="job-company">Доставка «Соседи»</div>
+        </div>
+        <div class="job-meta">
+          <span class="job-chip">📍 твой район</span>
+          <span class="job-chip">⏱ гибкий график</span>
+          <span class="job-chip">🚲 пешком/вело</span>
+        </div>
+        <div class="job-bottom">
+          <div class="job-price">от 350 ₽ <span>в час</span></div>
+          <button class="job-apply">Откликнуться</button>
+        </div>
+      </div>
+
+      <div class="job-card fade-in">
+        <div class="job-top">
+          <div class="job-emoji">🐕</div>
+          <span class="job-badge">✓ Проверено</span>
+        </div>
+        <div>
+          <div class="job-title">Выгул собаки</div>
+          <div class="job-company">Сосед из дома напротив</div>
+        </div>
+        <div class="job-meta">
+          <span class="job-chip">📍 5 мин от дома</span>
+          <span class="job-chip">⏱ 40 мин</span>
+          <span class="job-chip">🐾 хаски, дружелюбный</span>
+        </div>
+        <div class="job-bottom">
+          <div class="job-price">400 ₽ <span>за выгул</span></div>
+          <button class="job-apply">Откликнуться</button>
+        </div>
+      </div>
+
+      <div class="job-card fade-in">
+        <div class="job-top">
+          <div class="job-emoji">📦</div>
+          <span class="job-badge">✓ Проверено</span>
+        </div>
+        <div>
+          <div class="job-title">Помощь в магазине</div>
+          <div class="job-company">Магазин у дома</div>
+        </div>
+        <div class="job-meta">
+          <span class="job-chip">📍 10 мин от дома</span>
+          <span class="job-chip">⏱ 4 часа</span>
+          <span class="job-chip">🏷 расставить товар</span>
+        </div>
+        <div class="job-bottom">
+          <div class="job-price">1 400 ₽ <span>за смену</span></div>
+          <button class="job-apply">Откликнуться</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-bottom">
+  <div class="container">
+    <div class="cta-box fade-in">
+      <h2>Готов заработать?</h2>
+      <p>Посмотри вакансии рядом — без регистрации и ввода паспорта</p>
+      <button class="cta-btn" id="bottomCta">
+        <span>📍 Найти подработку рядом</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© 2026 Карман — безопасная подработка 14+</p>
+    <p class="footer-note">Демо-прототип. Вакансии и условия приведены в качестве примера.</p>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Вакансии рядом</div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+
+    <div class="modal-location">
+      <span class="pin">📍</span>
+      <div class="loc-text">
+        <div class="loc-label">Твоё местоположение</div>
+        <div class="loc-value">Определяем автоматически...</div>
+      </div>
+    </div>
+
+    <div class="modal-jobs">
+      <div class="modal-job">
+        <div class="memoji">📄</div>
+        <div class="minfo">
+          <div class="mtitle">Раздать листовки</div>
+          <div class="mdist">📍 15 мин · ⏱ 3 часа</div>
+        </div>
+        <div class="mprice">1 200 ₽</div>
+      </div>
+
+      <div class="modal-job">
+        <div class="memoji">🐕</div>
+        <div class="minfo">
+          <div class="mtitle">Выгул собаки</div>
+          <div class="mdist">📍 5 мин · ⏱ 40 мин</div>
+        </div>
+        <div class="mprice">400 ₽</div>
+      </div>
+
+      <div class="modal-job">
+        <div class="memoji">🛒</div>
+        <div class="minfo">
+          <div class="mtitle">Курьер посылок</div>
+          <div class="mdist">📍 твой район · ⏱ гибко</div>
+        </div>
+        <div class="mprice">от 350 ₽/ч</div>
+      </div>
+
+      <div class="modal-job">
+        <div class="memoji">📦</div>
+        <div class="minfo">
+          <div class="mtitle">Помощь в магазине</div>
+          <div class="mdist">📍 10 мин · ⏱ 4 часа</div>
+        </div>
+        <div class="mprice">1 400 ₽</div>
+      </div>
+    </div>
+
+    <div class="modal-note">
+      💡 Это демо-версия. В настоящем сервисе здесь будут реальные вакансии с твоего района после определения геолокации.
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== Modal logic =====
+  const modal = document.getElementById('modal');
+  const mainCta = document.getElementById('mainCta');
+  const bottomCta = document.getElementById('bottomCta');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal() {
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  mainCta.addEventListener('click', openModal);
+  bottomCta.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+
+  // Job card click → open modal
+  document.querySelectorAll('.job-card').forEach(card => {
+    card.addEventListener('click', openModal);
+  });
+
+  // Apply buttons → prevent propagation, show feedback
+  document.querySelectorAll('.job-apply').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const original = btn.textContent;
+      btn.textContent = '✓ Отклик отправлен';
+      btn.style.background = 'var(--lime)';
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.style.background = '';
+      }, 1800);
+    });
+  });
+
+  // ===== Fade-in on scroll =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // ===== CALCULATOR =====
+  const hoursSlider = document.getElementById('hoursSlider');
+  const daysSlider = document.getElementById('daysSlider');
+  const hoursValue = document.getElementById('hoursValue');
+  const daysValue = document.getElementById('daysValue');
+  const calcTotal = document.getElementById('calcTotal');
+  const calcGoals = document.getElementById('calcGoals');
+  const typeGroup = document.getElementById('typeGroup');
+
+  let currentRate = 400;
+
+  const goals = [
+    { threshold: 1500, emoji: '🎮', name: 'скин в игре' },
+    { threshold: 3000, emoji: '💿', name: 'новая игра' },
+    { threshold: 8000, emoji: '🎧', name: 'игровые наушники' },
+    { threshold: 15000, emoji: '⌨️', name: 'мех. клавиатура' },
+    { threshold: 30000, emoji: '🖥️', name: 'монитор' },
+    { threshold: 50000, emoji: '🚀', name: 'видеокарта' },
+  ];
+
+  function formatMoney(n) {
+    return n.toLocaleString('ru-RU') + ' ₽';
+  }
+
+  function updateCalc() {
+    const hours = parseInt(hoursSlider.value);
+    const days = parseInt(daysSlider.value);
+    hoursValue.textContent = hours + (hours === 1 ? ' час' : (hours < 5 ? ' часа' : ' часов'));
+    daysValue.textContent = days + (days === 1 ? ' день' : (days < 5 ? ' дня' : ' дней'));
+
+    const total = hours * days * currentRate;
+    calcTotal.textContent = formatMoney(total);
+
+    // bump animation
+    calcTotal.classList.remove('bump');
+    void calcTotal.offsetWidth;
+    calcTotal.classList.add('bump');
+    setTimeout(() => calcTotal.classList.remove('bump'), 200);
+
+    // goals: show up to 3 nearest goals that are >= total
+    const reachable = goals.filter(g => g.threshold <= total);
+    const nextOnes = goals.filter(g => g.threshold > total).slice(0, 3);
+    const toShow = [...reachable.slice(-2), ...nextOnes].slice(0, 3);
+
+    calcGoals.innerHTML = '';
+    if (toShow.length === 0) {
+      calcGoals.innerHTML = '<div class="goal-chip"><span class="g-emoji">✨</span><span>Отличный старт!</span></div>';
+    } else {
+      toShow.forEach(g => {
+        const reached = g.threshold <= total;
+        const chip = document.createElement('div');
+        chip.className = 'goal-chip';
+        chip.innerHTML = `<span class="g-emoji">${g.emoji}</span><span>${reached ? '✓ ' : ''}${g.name}</span>`;
+        if (reached) {
+          chip.style.background = 'rgba(132, 204, 22, 0.18)';
+        }
+        calcGoals.appendChild(chip);
+      });
+    }
+  }
+
+  hoursSlider.addEventListener('input', updateCalc);
+  daysSlider.addEventListener('input', updateCalc);
+
+  typeGroup.querySelectorAll('.type-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      typeGroup.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRate = parseInt(btn.dataset.rate);
+      updateCalc();
+    });
+  });
+
+  updateCalc();
+
+  // ===== QUIZ =====
+  const questions = document.querySelectorAll('.quiz-question');
+  const progressSteps = document.querySelectorAll('#quizProgress .step');
+  const quizResult = document.getElementById('quizResult');
+  const resultEmoji = document.getElementById('resultEmoji');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultDesc = document.getElementById('resultDesc');
+  const resultRate = document.getElementById('resultRate');
+  const quizRestart = document.getElementById('quizRestart');
+
+  const results = {
+    social: {
+      emoji: '📣',
+      title: 'Общительный помощник',
+      desc: 'Тебе подойдут листовки, помощь на мероприятиях и работа с людьми. Ты легко находишь общий язык — это ценный навык.',
+      rate: 'от 400 ₽/ч'
+    },
+    active: {
+      emoji: '🏃',
+      title: 'Активный курьер',
+      desc: 'Доставка посылок — твой формат. Движение, свежий воздух и музыка в наушниках. Идеально, если не любишь сидеть на месте.',
+      rate: 'от 350 ₽/ч'
+    },
+    caring: {
+      emoji: '🐕',
+      title: 'Заботливый сосед',
+      desc: 'Выгул собак, помощь по дому или присмотр за растениями. Ты надёжный и ответственный — такие люди очень ценятся.',
+      rate: 'от 500 ₽/ч'
+    },
+    tech: {
+      emoji: '🔧',
+      title: 'Технический помощник',
+      desc: 'Помощь в магазине, раскладка товара, работа с техникой. Ты внимателен к деталям и любишь порядок — это круто.',
+      rate: 'от 350 ₽/ч'
+    }
+  };
+
+  let scores = { social: 0, active: 0, caring: 0, tech: 0 };
+  let currentStep = 1;
+
+  function showStep(step) {
+    questions.forEach(q => q.classList.remove('active'));
+    const target = document.querySelector(`.quiz-question[data-step="${step}"]`);
+    if (target) target.classList.add('active');
+
+    progressSteps.forEach((s, i) => {
+      s.classList.remove('active', 'done');
+      if (i + 1 < step) s.classList.add('done');
+      else if (i + 1 === step) s.classList.add('active');
+    });
+  }
+
+  function showResult() {
+    questions.forEach(q => q.classList.remove('active'));
+    progressSteps.forEach(s => s.classList.add('done'));
+
+    // find max
+    let maxKey = 'social';
+    let maxVal = -1;
+    Object.keys(scores).forEach(k => {
+      if (scores[k] > maxVal) {
+        maxVal = scores[k];
+        maxKey = k;
+      }
+    });
+
+    const r = results[maxKey];
+    resultEmoji.textContent = r.emoji;
+    resultTitle.textContent = r.title;
+    resultDesc.textContent = r.desc;
+    resultRate.textContent = r.rate;
+
+    quizResult.classList.add('active');
+  }
+
+  document.querySelectorAll('.q-option').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const data = JSON.parse(opt.dataset.scores);
+      Object.keys(data).forEach(k => {
+        scores[k] = (scores[k] || 0) + data[k];
+      });
+
+      if (currentStep < 3) {
+        currentStep++;
+        showStep(currentStep);
+      } else {
+        showResult();
+      }
+    });
+  });
+
+  quizRestart.addEventListener('click', () => {
+    scores = { social: 0, active: 0, caring: 0, tech: 0 };
+    currentStep = 1;
+    quizResult.classList.remove('active');
+    showStep(1);
+  });
+</script>
+
+</body>
+</html>
