@@ -193,7 +193,7 @@ function entrySchema() {
   return {
     schemaVersion: SCHEMA_VERSION,
     stimulusVersion: 'FK-003',
-    targetMethodologyVersion: '1.1',
+    targetMethodologyVersion: SCORING_CONFIG.scoringVersion,
     appliedScoringVersion: SCORING_CONFIG.scoringVersion,
     sessionId: globalThis.crypto?.randomUUID?.() ?? Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
     confirmations: {},
@@ -1173,7 +1173,7 @@ function calc(k){if(k==='keys'){let a=bounded('keysCorrect',12),b=bounded('keysW
 function metrics(k){let c=count;switch(k){case 1:return [['Свободный пересказ',c('f1_'),20],['Ответы на вопросы',c('q1_'),19]];case 2:return [['Свободное описание',c('f2_'),20],['Ответы на вопросы',c('q2_'),12]];case 3:return [['Найденные цели',bounded('keysCorrect',12),12]];case 4:{let a=codeStats();return [['Точность обработанных',a?.correct??null,a?.last||0],['Обработано строк',a?.last??null,40]]}case 5:return ['A','B','C'].map(x=>{let ks=Object.keys(S.v).filter(k=>k.startsWith('seq'+x)&&['+','−'].includes(val(k)));return ['Серия '+x,ks.length?ks.filter(k=>val(k)==='+').length:null,ks.length]});case 6:return sortRules.map((_,i)=>['Этап '+(i+1),bounded('sort'+i+'err',18)===null?null:18-bounded('sort'+i+'err',18),18]);case 7:return [0,1,2].map(i=>['Серия '+(i+1),val('stroop'+i+'full')&&bounded('stroop'+i+'err',40)!==null?40-bounded('stroop'+i+'err',40):null,40]);case 8:return [['Ориентация',c('space_')+c('spaceHalf_')*.5,8],['Маршрут',c('route_'),7]];case 9:return [['Обоснование и выбор',c('alibi_'),6]];case 10:return [['Рассказ свободно',c('df_'),20],['Рассказ по вопросам',c('dq_'),9],['Фото свободно',c('dvf_'),20],['Фото по вопросам',c('dv_'),8]]}}
 const benefits=['Устная память: после созвона вспомнить, кто что обещал и к какому сроку; удержать устные инструкции врача; запомнить имя нового коллеги.','Зрительная память: вспомнить, где оставили паспорт, какой значок видели в интерфейсе, как выглядело место парковки.','Избирательное внимание: найти нужную строку в большой таблице, заметить нужный товар среди похожих упаковок, проверить список документов.','Темп и точность: сверить банковские реквизиты, номера билетов, суммы в счетах; заметить перестановку цифр перед отправкой.','Рабочая память: удерживать промежуточный результат при устном счёте, выполнять многошаговую инструкцию, сравнивать варианты в разговоре.','Гибкость: перестроиться при изменении требований к рабочей задаче, переключиться между разными правилами заполнения документов, изменить план поездки.','Контроль реакции: не нажать привычную кнопку при изменении интерфейса, остановиться перед автоматическим открытием соцсетей, проверить импульсивный ответ.','Пространственное мышление и планирование: ориентироваться в незнакомом здании, читать схему пересадок, выбирать последовательность остановок с учётом ограничений.','Логика: сопоставить противоречивые сообщения, проверить условия договора, отличить предположение от подтверждённого факта.','Отсроченное воспроизведение: вспомнить вечером содержание утренней встречи, детали прочитанного или увиденного без повторного просмотра.'];
 const lifeExamples=[["Вспомнить после созвона, кто и к какому сроку обещал выполнить задачу.", "Запомнить устные рекомендации врача до того, как появится возможность записать их.", "Пересказать близкому содержание подкаста или разговора.", "Удержать имена, даты и детали рассказа собеседника.", "Вспомнить объяснение преподавателя без повторного прослушивания."], ["Вспомнить, куда положили паспорт или ключи.", "Узнать нужный поворот по знакомому фасаду.", "Вспомнить расположение кнопки в приложении.", "Запомнить, на какой полке лежал товар.", "Воссоздать расположение вещей после осмотра комнаты."], ["Найти нужную строку в большой таблице.", "Заметить нужный товар среди похожих упаковок.", "Найти нужный документ среди файлов с похожими названиями.", "Выделить важные данные в перегруженном интерфейсе.", "Найти конкретную дату в длинном расписании."], ["Сверить номер банковского счёта перед переводом.", "Заметить переставленные цифры в номере билета.", "Сравнить артикулы двух похожих товаров.", "Проверить суммы и номера в счёте.", "Быстро сверить данные паспорта с бронью."], ["Посчитать скидку в уме, удерживая промежуточный результат.", "Выполнить несколько устных указаний подряд.", "Удержать аргументы собеседника, формулируя ответ.", "Переставить пункты плана в уме.", "Сравнить несколько вариантов покупки без постоянного перечитывания."], ["Перестроить работу после изменения требований заказчика.", "Заполнять разные типы документов по разным правилам.", "Изменить план поездки при отмене рейса.", "Переключаться между задачами с разными критериями.", "Применять разные правила к разным категориям писем."], ["Не нажать привычную кнопку после обновления приложения.", "Остановиться и проверить первый импульсивный ответ.", "Следовать новой инструкции, несмотря на старую привычку.", "Не перепутать действие при смене правил в работе.", "Заметить и исправить автоматическую ошибку до отправки сообщения."], ["Определить направление движения по карте в незнакомом городе.", "Понять, куда повернуть после выхода из метро.", "Спланировать маршрут с несколькими остановками.", "Представить расположение мебели по плану квартиры.", "Выбрать порядок посещения мест с учётом ограничений."], ["Сопоставить разные версии одного события.", "Проверить, подтверждается ли обещание условиями договора.", "Отличить убедительную догадку от факта.", "Исключить неподходящие варианты при выборе квартиры.", "Проверить противоречивые отзывы перед покупкой."], ["Вечером вспомнить договорённости утренней встречи.", "На следующий день пересказать содержание лекции.", "Вспомнить детали увиденного объявления без повторного просмотра.", "Вернуться к книге после перерыва и вспомнить сюжет.", "Вспомнить содержание разговора спустя несколько часов."]];
-const qualityRules=[["Большинство смысловых деталей и ответов верны; пересказ связный, без существенных искажений.", "Много пропусков или искажений; трудно самостоятельно восстановить содержание.", "Пересказ и ответы заметно различаются либо общий смысл сохранён, но детали теряются."], ["Большинство предметов и признаков воспроизведены без существенных подмен.", "Много пропусков, подмен предметов или признаков.", "Предметы вспоминает, но путает цвета, количество или расположение; либо вопросы заметно помогают."], ["10–12 целей, не более одной ложной отметки.", "До 6 целей или 4 и более ложных отметок.", "7–9 целей либо 2–3 ложные отметки; учитывайте стратегию поиска."], ["Высокая точность (от 90%) и обработано не менее 30 пар.", "Точность ниже 70% либо обработано менее 15 пар.", "Высокая точность при небольшом объёме или быстрый темп с ошибками."], ["Уверенно выполняет короткие и более длинные последовательности во всех предъявленных сериях.", "Повторные ошибки уже на коротких последовательностях или систематическая потеря правила.", "Прямой порядок даётся легче обратного или сортировки; отдельные серии различаются."], ["На каждом этапе 16–18 верных размещений, удерживает правила самостоятельно.", "На нескольких этапах 12 или меньше верных либо регулярно возвращается к старому правилу.", "Простые этапы точны, на сложных появляются ошибки или заметно возрастает время."], ["В каждой серии количество ошибок не превышает 2; удерживает инструкцию.", "В нескольких сериях количество ошибок составляет 6 и более или теряет правило.", "Ошибки или замедление преимущественно в конфликтной серии; учитывайте самоисправления."], ["7–8 баллов за ориентацию и 6–7 за маршрут без подсказки.", "До 4 за ориентацию и/или до 3 за маршрут при полном предъявлении.", "Ориентация и планирование различаются либо маршрут найден с подсказкой."], ["5–6 баллов, верный подозреваемый и опора на объективные улики.", "До 2 баллов либо вывод противоречит доказательствам.", "3–4 балла или верная догадка без достаточного обоснования."], ["Сохраняет большинство ранее воспроизведённых деталей обеих модальностей.", "Теряет значительную часть ранее воспроизведённых деталей в обеих модальностях.", "Сохранность рассказа и фотографии различается либо вопросы помогают восстановить детали."]];
+const qualityRules=[["Большинство смысловых деталей и ответов верны; пересказ связный, без существенных искажений.", "Много пропусков или искажений; трудно самостоятельно восстановить содержание.", "Пересказ и ответы заметно различаются либо общий смысл сохранён, но детали теряются."], ["Большинство предметов и признаков воспроизведены без существенных подмен.", "Много пропусков, подмен предметов или признаков.", "Предметы вспоминает, но путает цвета, количество или расположение; либо вопросы заметно помогают."], ["10–12 целей, не более одной ложной отметки.", "До 6 целей или 4 и более ложных отметок.", "7–9 целей либо 2–3 ложные отметки; учитывайте стратегию поиска."], ["Точное сравнение при достаточном для условий задания объёме.", "Много ошибок или небольшой объём правильно обработанного материала. Учитывайте условия выполнения.", "Точность и объём выполнения дают разные ориентиры, например выполнено мало пар с высокой точностью."], ["Уверенно выполняет короткие и более длинные последовательности во всех предъявленных сериях.", "Повторные ошибки уже на коротких последовательностях или систематическая потеря правила.", "Прямой порядок даётся легче обратного или сортировки; отдельные серии различаются."], ["На каждом этапе 16–18 верных размещений, удерживает правила самостоятельно.", "На нескольких этапах 12 или меньше верных либо регулярно возвращается к старому правилу.", "Простые этапы точны, на сложных появляются ошибки или заметно возрастает время."], ["В каждой серии количество ошибок не превышает 2; удерживает инструкцию.", "В нескольких сериях количество ошибок составляет 6 и более или теряет правило.", "Ошибки или замедление преимущественно в конфликтной серии; учитывайте самоисправления."], ["7–8 баллов за ориентацию и 6–7 за маршрут без подсказки.", "До 4 за ориентацию и/или до 3 за маршрут при полном предъявлении.", "Ориентация и планирование различаются либо маршрут найден с подсказкой."], ["5–6 баллов, верный подозреваемый и опора на объективные улики.", "До 2 баллов либо вывод противоречит доказательствам.", "3–4 балла или верная догадка без достаточного обоснования."], ["Сохраняет большинство ранее воспроизведённых деталей обеих модальностей.", "Теряет значительную часть ранее воспроизведённых деталей в обеих модальностях.", "Сохранность рассказа и фотографии различается либо вопросы помогают восстановить детали."]];
 function qualityGuide(k){return `<div class="qualityguide"><h3>Как выбрать качественную оценку</h3>${['Уверенное выполнение','Потребовало усилий','Смешанный результат'].map((x,i)=>`<p><b>${x}:</b> ${qualityRules[k-1][i]}</p>`).join('')}<p><b>Недостаточно информации:</b> пропуск, неполное предъявление, технические помехи или существенная помощь, мешающие выводу.</p><small>Рабочие ориентиры для этого задания, не возрастные нормы. Учитывайте наблюдения и условия.</small></div>`}
 function interpretation(k){let m=metrics(k).filter(x=>x[1]!==null&&x[2]>0);if(!m.length)return 'Недостаточно данных.';if(S.status[k]==='partial')return 'Частичное выполнение — вывод ограничен.';let parts=m.map(([t,a,b])=>{let p=a/b;return t+': '+(p>=.8?'высокая доля верных компонентов':p>=.5?'часть компонентов выполнена верно':'небольшая доля верных компонентов')});if(k===3){let e=bounded('keysWrong',45);if(e!==null)parts.push('Ложные отметки: '+e)}
 if(k===4){let a=codeStats();if(a)parts.push('Не обработано: '+(40-a.last))}if(k===6||k===7)parts.push('Время по этапам: '+Array.from({length:k===6?4:3},(_,i)=>wt((k===6?'sortW':'stroopW')+i)).join(' / '));if(k===9&&!val('alibi_4'))parts.push('Верный подозреваемый не отмечен');return parts.join('. ')+'.'}
@@ -1210,7 +1210,7 @@ function legacyPrintReport(){let e=document.getElementById('printReport');e.inne
 function printReport() {
   return false;
 }
-// Scoring v1.1. This section only consumes the supplied raw state and configuration.
+// Scoring v1.2. This section only consumes the supplied raw state and configuration.
 const ALLOW_SCORED_STATUS = ['done','partial'];
 const SCORING_TASK_IDS = {
   1:['I1'],2:['I2'],3:['I3'],4:['A4','I4'],5:['I5'],6:['I6'],7:['I7'],
@@ -1222,7 +1222,36 @@ function createScoringConfig() {
   const keys = (prefix, size) => Array.from({length:size}, (_,i)=>prefix+i);
   const questionKeys = (prefix, questions) => questions.flatMap((row,i)=>keys(prefix+i+'_',row.length-1));
   return {
-    scoringVersion:'1.1',
+    scoringVersion:'1.2',
+    pairCalibration:{
+      targetPairs:20,weights:[.60,.40],
+      volumeCategories:[
+        [25,'exceptional','Исключительно успешное выполнение'],
+        [20,'very_confident','Очень уверенное выполнение'],
+        [16,'confident','Уверенное выполнение'],
+        [12,'moderate','Умеренная продуктивность'],
+        [8,'small','Небольшой объём выполнения'],
+        [0,'review','Требуется дополнительный анализ']
+      ],
+      accuracyCategories:[
+        [95,'very_high','Очень высокая точность'],
+        [90,'high','Высокая точность'],
+        [80,'some_errors','Отдельные ошибки'],
+        [70,'noticeable_errors','Заметное количество ошибок'],
+        [0,'many_errors','Значительное количество ошибок']
+      ]
+    },
+    sequenceCalibration:{
+      noSuccess:20,
+      scores:{A:{4:40,5:60,6:80,7:90,8:100},B:{3:45,4:70,5:90,6:95,7:100},C:{4:60,5:80,6:90,7:95,8:100}},
+      categories:[
+        [90,'very_confident','Очень уверенное выполнение'],
+        [75,'confident','Уверенное выполнение'],
+        [60,'sufficient','Достаточно успешное выполнение'],
+        [40,'basic','Базовое выполнение'],
+        [0,'review','Требуется дополнительный анализ']
+      ]
+    },
     scoringWeights:{memory:[.6,.4],sequence:[.2,.4,.4],sorting:[.1,.15,.30,.45],stroop:[.10,.20,.70]},
     maxima:{targets:12,distractors:45,pairs:40,sort:18,stroop:40,route:7,alibi:6},
     routePenalty:1,
@@ -1285,9 +1314,9 @@ function scoringPercent(x,n) {
   return Number.isFinite(x) && Number.isFinite(n) && n>0 && x>=0 && x<=n ? 100*(x/n) : null;
 }
 
-function scoringCategory(value, config=SCORING_CONFIG) {
+function scoringCategory(value, config=SCORING_CONFIG, categories=config.categories) {
   if (scoringPercent(value,100)===null) return null;
-  const [,id,label]=config.categories.find(([threshold])=>value>=threshold);
+  const [,id,label]=categories.find(([threshold])=>value>=threshold);
   return {id,label};
 }
 
@@ -1298,7 +1327,7 @@ function scoringWeightsValid(weights, length) {
 }
 
 function scoringConfigError(config) {
-  if (!isRecord(config) || config.scoringVersion!=='1.1') return 'scoringVersion';
+  if (!isRecord(config) || config.scoringVersion!==SCORING_CONFIG.scoringVersion) return 'scoringVersion';
   for (const [key,count] of Object.entries({memory:2,sequence:3,sorting:4,stroop:3})) {
     if (!scoringWeightsValid(config.scoringWeights?.[key],count)) return 'scoringWeights.'+key;
   }
@@ -1325,8 +1354,20 @@ function scoringConfigError(config) {
         actual.rows.length!==expected.rows.length||expected.rows.some((r,i)=>
           actual.rows[i]?.key!==r.key||actual.rows[i]?.length!==r.length)) return 'sequences.'+series;
   }
-  if (!Array.isArray(config.categories)||config.categories.length!==5||
-      SCORING_CONFIG.categories.some((row,i)=>!sameArray(config.categories[i],row))) return 'categories';
+  const sameCategories=(actual,expected)=>Array.isArray(actual)&&actual.length===expected.length&&
+    expected.every((row,i)=>sameArray(actual[i],row));
+  const pair=config.pairCalibration, expectedPair=SCORING_CONFIG.pairCalibration;
+  if (!isRecord(pair)||pair.targetPairs!==expectedPair.targetPairs||!sameArray(pair.weights,expectedPair.weights)||
+      !sameCategories(pair.volumeCategories,expectedPair.volumeCategories)||
+      !sameCategories(pair.accuracyCategories,expectedPair.accuracyCategories)) return 'pairCalibration';
+  const sequence=config.sequenceCalibration, expectedSequence=SCORING_CONFIG.sequenceCalibration;
+  if (!isRecord(sequence)||sequence.noSuccess!==expectedSequence.noSuccess||
+      !sameCategories(sequence.categories,expectedSequence.categories)||
+      Object.entries(expectedSequence.scores).some(([series,scores])=>
+        !isRecord(sequence.scores?.[series])||Object.entries(scores).some(([length,points])=>sequence.scores[series][length]!==points))) {
+    return 'sequenceCalibration';
+  }
+  if (!sameCategories(config.categories,SCORING_CONFIG.categories)) return 'categories';
   if (!Array.isArray(config.observations)||config.observations.length!==10||
       SCORING_CONFIG.observations.some((row,i)=>!sameArray(config.observations[i],row))) return 'observations';
   if (!isRecord(config.rounding)||Object.entries(SCORING_CONFIG.rounding).some(([k,v])=>config.rounding[k]!==v)) return 'rounding';
@@ -1463,12 +1504,19 @@ function scorePairTask(ctx) {
   if (excessFalse) ctx.add('false_marks_exceed_matching_pairs','codeFalse');
   const C=confirmed&&!ctx.issues.length?L-T+H-F:null;
   const A4=scoringPercent(C,L);
-  const I4=scoringPercent(C,pairs);
+  const {targetPairs,weights,volumeCategories,accuracyCategories}=ctx.config.pairCalibration;
+  const eligible=ctx.status==='done'&&A4!==null;
+  const targetAttainment=eligible?scoringPercent(Math.min(L,targetPairs),targetPairs):null;
+  const I4=eligible?scoringWeighted([targetAttainment,A4],weights):null;
+  const volumeCategory=eligible?scoringCategory(C,ctx.config,volumeCategories):null;
+  const accuracyCategory=eligible?scoringCategory(A4,ctx.config,accuracyCategories):null;
+  // The mutable countdown is not a duration recorded for this confirmed attempt.
+  const averageSecondsPerPair=null;
+  const empty=C===0&&L===0?[scoringIssue('zero_processed_pairs','codeLast')]:[];
   return {metrics:{L,F,T,H,C,E:C===null?null:L-C,missedDifferences:C===null?null:T-H,
-    unprocessed:L===null?null:pairs-L,accuracy:A4,productivity:I4,
-    volumeGuide:C===null?null:L===0?'none':L<20?'small':L<32?'moderate':'large',
-    accuracyGuide:A4===null?null:A4>=90?'at_least_90':'below_90'},
-    indices:{A4,I4},unavailable:{A4:C===0&&L===0?[scoringIssue('zero_processed_pairs','codeLast')]:[]}};
+    unprocessed:L===null?null:pairs-L,accuracy:A4,productivity:I4,targetPairs,targetAttainment,
+    volumeCategory,accuracyCategory,averageSecondsPerPair},
+    indices:{A4,I4},unavailable:{A4:empty,I4:empty}};
 }
 
 function scoreSequences(ctx) {
@@ -1493,14 +1541,22 @@ function scoreSequences(ctx) {
     const attemptsRecorded=outcomes.filter(entered).length;
     const success=rows.filter((_,i)=>outcomes[i]==='+');
     const valid=ctx.issues.length===start;
+    const maxSuccessfulLength=success.length?Math.max(...success.map(row=>row.length)):null;
+    const stability=maxSuccessfulLength===null?null:{
+      correct:success.filter(row=>row.length===maxSuccessfulLength).length,
+      presented:rows.filter((row,i)=>row.length===maxSuccessfulLength&&entered(outcomes[i])).length
+    };
+    const {noSuccess,scores}=ctx.config.sequenceCalibration;
+    const calibratedScore=valid&&ALLOW_SCORED_STATUS.includes(ctx.status)
+      ?(maxSuccessfulLength===null?noSuccess:scores[name][maxSuccessfulLength]):null;
     return {id:name,mode:['complete','protocol','interrupted'].includes(mode)?mode:null,valid,
       presented:attemptsRecorded,conducted:attemptsRecorded>0,correct:success.length,
       incorrect:outcomes.filter(value=>value==='−').length,noRecall:outcomes.filter(value=>value==='noRecall').length,
       withoutRecordedAnswer:rows.length-attemptsRecorded,notPresented:valid?(mode==='protocol'?rows.length-stop-1:0):null,
       maxPoints:rows.length,percent:valid?scoringPercent(success.length,rows.length):null,
-      maxSuccessfulLength:success.length?Math.max(...success.map(row=>row.length)):null,features};
+      maxSuccessfulLength,calibratedScore,stability,features};
   });
-  return {metrics:{series},indices:{I5:scoringWeighted(series.map(s=>s.percent),ctx.config.scoringWeights.sequence)}};
+  return {metrics:{series},indices:{I5:scoringWeighted(series.map(s=>s.calibratedScore),ctx.config.scoringWeights.sequence)}};
 }
 
 function scoringTimeChange(previous,current,requirePositiveCurrent=false) {
@@ -1640,7 +1696,8 @@ function scoringTask(raw,config,k,configError) {
   const indices=Object.fromEntries(SCORING_TASK_IDS[k].map(id=>{
     const value=state==='valid'?detail.indices[id]:null;
     const unavailable=value===null?(reasons.length?reasons:detail.unavailable?.[id]||[scoringIssue('insufficient_data',id)]):[];
-    return [id,{index:value,category:scoringCategory(value,config),reasons:unavailable}];
+    const categories=id==='I5'?config.sequenceCalibration.categories:config.categories;
+    return [id,{index:value,category:id==='I4'?null:scoringCategory(value,config,categories),reasons:unavailable}];
   }));
   const mainId=k===4?'I4':SCORING_TASK_IDS[k].length===1?SCORING_TASK_IDS[k][0]:null;
   const observations=config.observations[k-1].flatMap((label,i)=>{
@@ -1665,7 +1722,8 @@ function scoringDomains(taskMetrics, config) {
     }
     const index=usedSources.length?scoringWeighted(usedSources.map(s=>s.index),usedSources.map(s=>s.weight)):null;
     const coveragePercent=100*usedSources.reduce((sum,s)=>sum+s.weight,0);
-    return [id,{label,index,category:scoringCategory(index,config),coveragePercent,
+    const categories=id==='workingMemory'?config.sequenceCalibration.categories:config.categories;
+    return [id,{label,index,category:id==='processingProductivity'?null:scoringCategory(index,config,categories),coveragePercent,
       coverageState:!usedSources.length?'none':missingSources.length?'partial':'full',usedSources,missingSources}];
   }));
 }
@@ -1698,7 +1756,7 @@ function computeSession(raw,config=SCORING_CONFIG) {
     coverage:Object.fromEntries(Object.entries(domainMetrics).map(([id,d])=>[id,d.coveragePercent])),
     qualitySuggestions:{
       3:keyGuide.state==='valid'?{expertGuide:keyGuide.metrics.expertGuide}:null,
-      4:pairGuide.state==='valid'?{volume:pairGuide.metrics.volumeGuide,accuracy:pairGuide.metrics.accuracyGuide}:null
+      4:pairGuide.state==='valid'?{volume:pairGuide.metrics.volumeCategory,accuracy:pairGuide.metrics.accuracyCategory}:null
     },
     memoryComparison:scoringMemoryComparison(taskMetrics),
     warnings:Object.values(taskMetrics).flatMap(task=>task.warnings.map(w=>({...w,task:task.id})))};
@@ -1737,9 +1795,12 @@ function draftEvidence(state) {
 }
 
 function setAppliedScoringVersion(state) {
-  if (state.fk006.appliedScoringVersion===SCORING_CONFIG.scoringVersion) return false;
-  state.fk006.appliedScoringVersion=SCORING_CONFIG.scoringVersion;
-  return true;
+  const version=SCORING_CONFIG.scoringVersion;
+  const metadata=state.fk006;
+  const changed=metadata.appliedScoringVersion!==version||metadata.targetMethodologyVersion!==version;
+  metadata.appliedScoringVersion=version;
+  metadata.targetMethodologyVersion=version;
+  return changed;
 }
 
 function advanceDraftRevision(state) {
@@ -1760,7 +1821,7 @@ const scoringReasonLabels={
   not_completed:'Задание не завершено',partial:'Задание проведено частично',skipped:'Не исследовано',
   missing_confirmation:'Не хватает подтверждения',stale_confirmation:'Требуется повторное подтверждение',
   missing_number:'Не введено число',invalid_number:'Недопустимое число',invalid_checkbox:'Некорректная отметка',
-  zero_processed_pairs:'Нет обработанных пар для расчёта точности',
+  zero_processed_pairs:'Нет обработанных пар для расчёта индекса и точности',
   difference_outside_processed_range:'Есть отметки за пределами обработанных строк',
   false_marks_exceed_matching_pairs:'Ложных отметок больше, чем одинаковых пар в обработанных строках',
   invalid_attempt:'Недопустимый результат попытки',missing_attempts:'Нет результатов некоторых обязательных попыток',
@@ -1788,10 +1849,12 @@ function scoringPrimary(task,comparison) {
     case 1:case 2:return 'Воспроизведение '+recall(m);
     case 3:return 'Пропуски '+formatScoringNumber(m.misses,'points')+' · ложные отметки '+formatScoringNumber(m.F,'points')+
       ' · полнота '+formatScoringNumber(m.completeness,'percent')+' · точность '+formatScoringNumber(m.choiceAccuracy,'percent');
-    case 4:return 'Обработано '+formatScoringNumber(m.L,'points')+' · верно '+formatScoringNumber(m.C,'points')+
-      ' · ошибки '+formatScoringNumber(m.E,'points')+' · точность '+formatScoringNumber(m.accuracy,'percent');
-    case 5:return m.series.map(s=>s.id+' '+formatScoringNumber(s.percent===null?null:s.correct,'points')+'/'+s.maxPoints+
-      ' · успешная длина '+formatScoringNumber(s.maxSuccessfulLength,'points')).join(' / ');
+    case 4:return 'Обработано '+miniNumber(m.L)+' · верно '+miniNumber(m.C)+' · ошибки '+miniNumber(m.E)+
+      ' · точность '+miniPercent(m.accuracy)+' · целевой объём '+miniPercent(m.targetAttainment)+
+      [m.volumeCategory?.label,m.accuracyCategory?.label].filter(Boolean).map(label=>' · '+label).join('');
+    case 5:return m.series.map(s=>s.id+' · балл '+miniFraction(s.calibratedScore,100)+
+      ' · правильные из предъявленных '+miniFraction(s.conducted?s.correct:null,s.presented)+
+      ' · успешная длина '+miniLength(s)+' · стабильность '+miniFraction(s.stability?.correct,s.stability?.presented)).join(' / ');
     case 6:return 'Время этапов '+m.stages.map(s=>time(s.time)).join(' / ')+' · изменения '+m.comparisons.map(change).join(' / ');
     case 7:return 'Итоговые ошибки '+m.series.map(s=>formatScoringNumber(s.finalErrors,'points')).join(' / ')+' · интерференция '+change(m.interference);
     case 8:return 'Ориентация '+pair(m.orientation)+' · маршрут до/после подсказки '+
@@ -1824,7 +1887,7 @@ function scoringReviewMarkup(snapshot) {
 function openScoringReview(details) {
   if (!details.open) return;
   const snapshot=profileScreen?.session===S&&S.step===13?profileScreen.snapshot:getScoringSnapshot();
-  details.querySelector('[data-scoring-review-content]').innerHTML='<h3>Проверка расчётов v1.1</h3>'+scoringReviewMarkup(snapshot);
+  details.querySelector('[data-scoring-review-content]').innerHTML='<h3>Проверка расчётов v'+esc(snapshot.scoringVersion??'—')+'</h3>'+scoringReviewMarkup(snapshot);
 }
 
 function expertPurposeCard(k) {
@@ -1913,13 +1976,13 @@ function miniSegments(items,max) {
   return '<div class="mini-segments" aria-hidden="true">'+geometry+'</div>'+miniPairs(items.map(([label,count])=>[label,miniNumber(count)]));
 }
 
-function miniIndex(result,ring=false) {
+function miniIndex(result,ring=false,caption='Индекс выполнения задания') {
   if (!Number.isFinite(result?.index)) return '';
   const value=formatScoringNumber(result.index,'index');
   const graphic=ring?`<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><circle class="mini-ring-track" cx="32" cy="32" r="27"/>${
     result.index>0?`<circle class="mini-ring-value" cx="32" cy="32" r="27" pathLength="100" stroke-dasharray="${result.index} 100"/>`:''}</svg>`:'';
   const label=result.category?.label;
-  return `<div class="mini-hero">${graphic}<div><small>Индекс выполнения задания</small><strong class="mini-index">${esc(value)}<small>/100</small></strong>${
+  return `<div class="mini-hero">${graphic}<div><small>${esc(caption)}</small><strong class="mini-index">${esc(value)}<small>/100</small></strong>${
     label?`<p class="mini-category">Автоматическая оценка: <strong>${esc(label)}</strong></p>`:''}</div></div>`;
 }
 
@@ -1953,7 +2016,9 @@ function miniReasonList(reasons) {
 function miniState(task) {
   if (task.state==='partial') return '<p class="mini-state">Задание проведено частично</p>';
   if (task.state==='skipped') return '<p class="mini-state">Задание не исследовано</p>';
-  if (task.state==='valid') return '';
+  if (task.state==='valid') {
+    return task.id===4&&task.metrics.L===0?'<p class="mini-state">Задание проведено. Ни одна пара не обработана.</p>':'';
+  }
   const reasons=miniReasons(task);
   return `<p class="mini-state">${esc(reasons[0]||'Недостаточно данных для расчёта')}</p>`;
 }
@@ -2027,11 +2092,28 @@ function miniKeyGuide(guide) {
   return ({effort:'Потребовало усилий',confident:'Уверенное выполнение',mixed:'Смешанный результат'})[guide]||null;
 }
 
-function miniPairGuides(guide) {
-  if (!guide) return [];
-  const volumes={none:'Пары не обработаны',small:'Небольшой объём',moderate:'Средний объём',large:'Большой объём'};
-  const accuracy={at_least_90:'От 90%',below_90:'Менее 90%'};
-  return [['Ориентир по объёму',volumes[guide.volume]],['Ориентир по точности',accuracy[guide.accuracy]]];
+const PAIR_ACCURACY_WARNING='Низкая точность. Учитывайте количество ошибок при интерпретации индекса.';
+
+function miniIndexFraction(index) {
+  return Number.isFinite(index)?formatScoringNumber(index,'index')+'/100':'—';
+}
+
+function miniPairCategories(metrics) {
+  return [['Объём правильных сравнений',metrics.volumeCategory?.label],
+    ['Характеристика точности',metrics.accuracyCategory?.label]].filter(([,value])=>value);
+}
+
+function miniLength(series) {
+  if (series.maxSuccessfulLength!==null) return miniNumber(series.maxSuccessfulLength);
+  return series.calibratedScore!==null?'Нет успешных попыток':'—';
+}
+
+function miniSeriesCalibration(series) {
+  const label='Серия '+series.id+' · '+MINI_SEQUENCE_NAMES[series.id];
+  const length='<p class="mini-caption">Максимальная успешная длина · '+esc(miniLength(series))+'</p>';
+  const attempts='Правильные из предъявленных · '+miniFraction(series.correct,series.presented);
+  if (series.calibratedScore===null) return series.conducted?miniPairs([[label,attempts]])+length:'';
+  return miniBar(label+' · балл серии',series.calibratedScore,100,series.calibratedScore,attempts)+length;
 }
 
 function miniMainMetrics(task,snapshot) {
@@ -2040,16 +2122,12 @@ function miniMainMetrics(task,snapshot) {
     case 1:return miniMemoryCharts(m,'Свободный пересказ');
     case 2:return miniMemoryCharts(m,'Свободное воспроизведение');
     case 3:return miniPairs([['Найдено целей',miniNumber(m.H)],['Пропущено целей',miniNumber(m.misses)],['Ложные отметки',miniNumber(m.F)]],true)+miniTiles(m.H,m.misses);
-    case 4:return miniPairs([['Точность A4',miniPercent(m.accuracy)],['Продуктивность I4',miniPercent(m.productivity)]],true)+
-      (Number.isFinite(m.C)?miniSegments([['Правильно',m.C,'correct'],['С ошибками',m.E,'errors'],['Не обработано',m.unprocessed,'rest']],SCORING_CONFIG.maxima.pairs):
-        Number.isFinite(m.L)?miniPairs([['Внесено обработанных пар',miniNumber(m.L)]]):'');
-    case 5:return m.series.map(s=>{
-      if (!s.valid&&!s.conducted) return '';
-      const label='Серия '+s.id+' · '+MINI_SEQUENCE_NAMES[s.id];
-      const length=`<p class="mini-caption">Максимальная успешная длина: ${esc(miniNumber(s.maxSuccessfulLength))}</p>`;
-      return s.valid?miniBar(label,s.correct,s.maxPoints,s.percent)+length:
-        miniPairs([[label,miniNumber(s.correct)+' верных из '+miniNumber(s.presented)+' отмеченных попыток']])+length;
-    }).join('');
+    case 4:return miniPairs([['Обработано пар',miniNumber(m.L)],['Целевой объём, пар',miniNumber(m.targetPairs)],
+      ['Точность A4',miniPercent(m.accuracy)],['Ошибки',miniNumber(m.E)],...miniPairCategories(m)],true)+
+      (m.accuracyCategory?.id==='many_errors'?'<p class="mini-state">'+esc(PAIR_ACCURACY_WARNING)+'</p>':'')+
+      (Number.isFinite(m.C)?'<h3>Фактический объём работы</h3>'+miniSegments(
+        [['Правильно',m.C,'correct'],['С ошибками',m.E,'errors'],['Не обработано',m.unprocessed,'rest']],SCORING_CONFIG.maxima.pairs):'');
+    case 5:return m.series.map(miniSeriesCalibration).join('');
     case 6:return miniStageCharts(m.stages,m.stages.map(s=>'Этап '+s.id));
     case 7:return miniStageCharts(m.series,MINI_SERIES_NAMES,true);
     case 8:{
@@ -2075,7 +2153,9 @@ function miniDetailMetrics(task,snapshot) {
       ...(snapshot.qualitySuggestions[3]?[['Ориентир для специалиста',miniKeyGuide(snapshot.qualitySuggestions[3].expertGuide)]]:[])]);
     case 4:return miniPairs([['Обработано пар',miniNumber(m.L)],['Правильно обработано',miniNumber(m.C)],['Ошибки',miniNumber(m.E)],
       ['Пропущенные различия',miniNumber(m.missedDifferences)],['Ложные отметки',miniNumber(Number.isFinite(m.C)?m.F:null)],
-      ['Необработанные пары',miniNumber(Number.isFinite(m.C)?m.unprocessed:null)],...miniPairGuides(snapshot.qualitySuggestions[4])]);
+      ['Необработанные пары',miniNumber(Number.isFinite(m.C)?m.unprocessed:null)],['Точность A4',miniPercent(m.accuracy)],
+      ['Достижение целевого объёма',miniPercent(m.targetAttainment)],['Индекс продуктивности',miniIndexFraction(m.productivity)],
+      ...miniPairCategories(m),...(Number.isFinite(m.averageSecondsPerPair)?[['Среднее время на пару, с',miniNumber(m.averageSecondsPerPair)]]:[])]);
     case 5:return m.series.map(s=>miniDetailGroup('Серия '+s.id+' · '+MINI_SEQUENCE_NAMES[s.id],[
       ...(s.conducted||s.valid?[
         ['Попыток с ответом',miniNumber(s.presented)],['Правильные ответы',miniNumber(s.correct)],
@@ -2083,7 +2163,9 @@ function miniDetailMetrics(task,snapshot) {
       ]:[['Попытки','Ответы не записаны']]),
       ...(Number.isFinite(s.notPresented)?[['Непредъявленные попытки',miniNumber(s.notPresented)]]:[]),
       ['Завершение серии',Object.hasOwn(sequenceEndChoices,s.mode)?sequenceEndChoices[s.mode]:'—'],
-      ['Максимальная успешная длина',miniNumber(s.maxSuccessfulLength)],...miniSequenceFeatures(s)])).join('');
+      ['Предусмотрено попыток',miniNumber(s.maxPoints)],['Балл серии',miniFraction(s.calibratedScore,100)],
+      ['Максимальная успешная длина',miniLength(s)],['Стабильность на достигнутой длине',miniFraction(s.stability?.correct,s.stability?.presented)],
+      ...miniSequenceFeatures(s)])).join('');
     case 6:return m.stages.map(s=>miniDetailGroup('Этап '+s.id,[
       ['Правильно размещено',miniFraction(s.correct,s.maxPoints)],['Точность',miniPercent(s.accuracy)],
       ['Итоговые ошибки после самоисправлений',miniNumber(s.valid?s.errors:null)],
@@ -2126,7 +2208,8 @@ function miniCanShowMetrics(task) {
 
 function miniPrimary(task,snapshot) {
   const show=miniCanShowMetrics(task);
-  const index=show&&task.id!==8&&task.id!==10?miniIndex({index:task.index,category:task.category},true):'';
+  const index=show&&task.id!==8&&task.id!==10?miniIndex({index:task.index,category:task.category},true,
+    task.id===4?'Индекс продуктивности':'Индекс выполнения задания'):'';
   return '<h2 class="mini-title">Результаты задания</h2>'+miniState(task)+index+
     (show?miniMainMetrics(task,snapshot)||'':'')+(task.state!=='skipped'?miniExpert(task):'');
 }
@@ -2172,7 +2255,7 @@ function refreshMiniDebrief() {
   content.innerHTML=details.open?miniDetails(task,snapshot):'';
 }
 
-const PROFILE_NOTE = 'Профиль отражает результаты выполнения авторских заданий в рамках этой встречи. Индексы не являются медицинской оценкой или сравнением с возрастными нормами';
+const PROFILE_NOTE = 'Индексы отражают достижение авторских ориентиров в рамках проведённых заданий. Значение 100 не означает максимальную когнитивную способность. Используемые шкалы не являются возрастными или психометрическими нормами';
 const PROFILE_CONTENT = {
   verbalMemory: {
     chart: ['Слухоречевая','память'],
@@ -2319,30 +2402,34 @@ function profileAxisGroups(id,snapshot) {
     }
     case 'processingProductivity':{
       const m=metric(4);
-      const guides=miniPairGuides(snapshot.qualitySuggestions[4]);
-      return [{...group('Объём правильно обработанного материала',m?[
-        fact('Обработано пар',m.L),profilePercent('Точность',m.accuracy),profilePercent('Продуктивность',m.productivity),
-        ...guides.filter(([,value])=>value!==undefined).map(([label,value])=>fact(label,value,'text'))
+      return [{...group('Фактический объём работы',m?[
+        fact('Обработано пар',m.L),fact('Целевой объём, пар',m.targetPairs),
+        profilePercent('Достижение целевого объёма',m.targetAttainment),profilePercent('Точность',m.accuracy),
+        fact('Индекс продуктивности',m.productivity,'index'),
+        ...miniPairCategories(m).map(([label,value])=>fact(label,value,'text')),
+        ...(Number.isFinite(m.averageSecondsPerPair)?[fact('Среднее время на пару, с',m.averageSecondsPerPair)]:[])
       ]:[]),segments:Number.isFinite(m?.C)?[
         {label:'Правильно обработано',value:m.C,tone:'correct'},
         {label:'С ошибками',value:m.E,tone:'errors'},
         {label:'Не обработано',value:m.unprocessed,tone:'rest'}
-      ]:null,maxSegments:SCORING_CONFIG.maxima.pairs}];
+      ]:null,maxSegments:SCORING_CONFIG.maxima.pairs,
+        note:m?.accuracyCategory?.id==='many_errors'?PAIR_ACCURACY_WARNING:null}];
     }
     case 'workingMemory':{
       const m=metric(5);
       return m?m.series.map(s=>{
         const title=MINI_SEQUENCE_NAMES[s.id];
         if (!s.valid&&!s.conducted) return group(title);
-        const features=miniSequenceFeatures(s);
         return group(title,[
-          fact('Максимальная успешная длина',s.maxSuccessfulLength),
-          fact('Попыток с записанным ответом',s.presented),fact('Неверные ответы',s.incorrect),
+          fact('Максимальная успешная длина',s.maxSuccessfulLength??(s.calibratedScore!==null?'Нет успешных попыток':null),
+            s.maxSuccessfulLength===null?'text':'points'),
+          profileFraction('Правильные из предъявленных',s.correct,s.presented),
+          fact('Предусмотрено попыток',s.maxPoints),fact('Неверные ответы',s.incorrect),
           fact('Не смог назвать',s.noRecall),fact('Непредъявленные попытки',s.notPresented),
           fact('Завершение серии',sequenceEndChoices[s.mode]??null,'text'),
-          ...(!s.valid?[fact('Записано верных ответов',s.correct)]:[]),
-          ...features.map(([label,value])=>fact(label,value,'text'))
-        ],s.valid?[profilePlot('Результат серии',s.correct,s.maxPoints,s.percent)]:[]);
+          profileFraction('Стабильность на достигнутой длине',s.stability?.correct,s.stability?.presented),
+          ...miniSequenceFeatures(s).map(([label,value])=>fact(label,value,'text'))
+        ],[profilePlot('Балл серии',s.calibratedScore,100,s.calibratedScore)]);
       }):[group('Прямой порядок, обратный порядок и сортировка')];
     }
     case 'executiveFunctions':{
@@ -2391,6 +2478,28 @@ function profileAxisSource(source,included,snapshot) {
     reasons:included?[]:[...new Set(source.reasons.map(({code})=>MINI_RESULT_REASONS[code]||scoringReasonLabels[code]||'Недостаточно данных'))]};
 }
 
+function profileCalibration(id,snapshot) {
+  if (id==='processingProductivity') {
+    const task=snapshot.taskMetrics[4];
+    if (!miniCanShowMetrics(task)) return {};
+    const {targetPairs,targetAttainment,L,C,E,unprocessed,accuracy,volumeCategory,accuracyCategory,averageSecondsPerPair}=task.metrics;
+    return {productivity:{targetPairs,targetAttainment,processed:L,correct:C,errors:E,unprocessed,accuracy,
+      volumeCategory:volumeCategory?.label??null,accuracyCategory:accuracyCategory?.label??null,
+      ...(Number.isFinite(averageSecondsPerPair)?{averageSecondsPerPair}:{})}};
+  }
+  if (id==='workingMemory') {
+    const task=snapshot.taskMetrics[5];
+    if (!miniCanShowMetrics(task)) return {};
+    return {workingMemory:{series:task.metrics.series.map(s=>({
+      label:MINI_SEQUENCE_NAMES[s.id],calibratedScore:s.calibratedScore,maxSuccessfulLength:s.maxSuccessfulLength,
+      correct:s.conducted?s.correct:null,presented:s.conducted?s.presented:null,
+      incorrect:s.conducted?s.incorrect:null,noRecall:s.conducted?s.noRecall:null,notPresented:s.notPresented,
+      planned:s.maxPoints,stability:s.stability,completion:sequenceEndChoices[s.mode]??null
+    }))}};
+  }
+  return {};
+}
+
 function profileAxis(id,domain,snapshot,includeObservation) {
   const sources=[
     ...domain.usedSources.map(source=>profileAxisSource(source,true,snapshot)),
@@ -2411,7 +2520,7 @@ function profileAxis(id,domain,snapshot,includeObservation) {
   const education={...base,examples:[...base.examples.slice(0,2),EXPERT_PURPOSES[example-1].examples[2]]};
   return {id,label:domain.label,index:domain.index,category:domain.category?.label??null,
     coveragePercent:domain.coveragePercent,coverageState:domain.coverageState,sources,
-    groups:profileAxisGroups(id,snapshot),education,specialist,warnings:[...new Set(warningLabels)]};
+    groups:profileAxisGroups(id,snapshot),education,specialist,warnings:[...new Set(warningLabels)],...profileCalibration(id,snapshot)};
 }
 
 function profileTextRevision(state) {
@@ -2572,10 +2681,13 @@ function profileCoverageText(axis) {
 
 function profileAxisSummary(axis) {
   const hasValue=Number.isFinite(axis.index);
+  const category=axis.productivity
+    ?[axis.productivity.volumeCategory,axis.productivity.accuracyCategory].filter(Boolean).join(' · ')
+    :axis.category;
   return '<details class="profile-axis" data-profile-axis="'+axis.id+'" ontoggle="openProfileAxis(this)"><summary>'+
     '<span class="profile-axis-header"><strong>'+esc(axis.label)+'</strong><span class="profile-axis-number">'+
     esc(hasValue?formatScoringNumber(axis.index,'index')+'/100':'—')+'</span></span>'+
-    (hasValue?'<span class="profile-axis-category">'+esc(axis.category??'')+'</span>'+
+    (hasValue?(category?'<span class="profile-axis-category">'+esc(category)+'</span>':'')+
       '<span class="mini-meter" aria-hidden="true"><span style="width:'+axis.index+'%"></span></span>':'')+
     '<span class="profile-axis-coverage">'+esc(profileCoverageText(axis))+'</span>'+
     '</summary><div class="profile-axis-content" data-profile-content></div></details>';
@@ -2587,6 +2699,7 @@ function profileFactValue({value,unit,max}) {
     case 'text':return value;
     case 'time':return formatScoringTime(value);
     case 'fraction':return miniFraction(value,max);
+    case 'index':return miniIndexFraction(value);
     case 'signedPoints':return miniSigned(value,'points');
     case 'signedSeconds':return miniSigned(value,'points',' с');
     case 'signedPercent':return miniSigned(value,'percent');
