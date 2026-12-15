@@ -1,0 +1,481 @@
+
+:root{--ink:#243b35;--muted:#69756f;--bg:#f4f3ee;--accent:#743744}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}header{position:sticky;top:0;background:#fff;z-index:5;padding:12px 4%;border-bottom:1px solid #ddd}header div,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header strong{letter-spacing:1px}header span{margin-left:auto;font-variant-numeric:tabular-nums}nav{margin-top:8px}button,input,textarea,select{font:inherit}button{border:1px solid #c8d0ca;background:white;color:var(--ink);border-radius:10px;padding:10px 15px;min-height:44px;cursor:pointer}button.active,button.primary{background:var(--ink);color:white;border-color:var(--ink)}button.bad{background:#743744;color:white}button.small{padding:5px 12px}main{max-width:1250px;margin:auto;padding:22px 4% 110px}h1{font-size:30px;line-height:1.2;margin:8px 0 20px}h2{font-size:22px;margin:12px 0}h3{font-size:18px}p{margin:10px 0}small,.muted{color:var(--muted);font-size:14px}.panel{background:white;border:1px solid #e1e2db;border-radius:16px;padding:20px;margin-bottom:16px}.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.q{border-bottom:1px solid #eee;padding:10px 0}.q:last-child{border:0}textarea,input,select{width:100%;border:1px solid #c8d0ca;border-radius:8px;padding:10px;background:#fff;color:inherit}textarea{min-height:90px}label{display:block;margin:10px 0}input[type=number]{width:100px} .timer{font-size:44px;font-weight:600;font-variant-numeric:tabular-nums}.notice{background:#f8e9d8;padding:12px;border-radius:10px}.score{font-size:24px;font-weight:600}footer{position:fixed;bottom:0;background:white;border-top:1px solid #ddd;padding:12px 4%;width:100%;display:flex;gap:10px;z-index:6}footer button:last-child{margin-left:auto}details{margin:12px 0}summary{cursor:pointer;font-weight:600}table{border-collapse:collapse;width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}img{max-width:100%}.grid40{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.grid40 button{padding:6px;font-size:15px}.story{white-space:pre-wrap}#report{white-space:pre-wrap;min-height:420px}@media(max-width:750px){.cols{grid-template-columns:1fr}main{padding:15px 3% 100px}header{position:relative}}@media print{main>section:not(:last-child),main>small,main>h1,main>section:last-child>h2{display:none!important}header,footer,.no-print{display:none!important}main{padding:0}body{background:white} .panel{border:0}#report{display:none}#printReport{display:block!important;white-space:pre-wrap;font-size:12pt}h1{font-size:24pt}}#printReport{display:none}
+.summarybox{border-left:5px solid #477b69;background:#edf5ef}.bar{height:12px;background:#e6ebe7;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#477b69}.metric{margin:12px 0}.seq td{vertical-align:middle}.seq button{padding:7px;min-width:44px}.seq small{display:block}.watch{background:#f4f6f3;padding:12px;border-radius:12px;margin:10px 0}.reportcard{border:1px solid #d5dfd8;border-radius:12px;padding:15px;margin:12px 0}.chips button{font-size:17px}.panel h2{font-size:23px}@media print{#printReport{white-space:normal!important} .reportcard{break-inside:avoid}.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}}.qualityguide{background:#f5f4ef;padding:14px;border-radius:12px;margin:12px 0}.qualityguide p{margin:8px 0}.summarybox li{margin:8px 0}
+button{min-width:44px}
+button:disabled{background:#eeeee9;color:#69756f;border-color:#d7dbd5;cursor:default}
+.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cols.sequence-cols{grid-template-columns:minmax(0,1fr)}
+header .masthead{justify-content:space-between}
+.clock-readout{font-variant-numeric:tabular-nums;white-space:nowrap}
+.clock .timer{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";font-size:clamp(25px,4.2vw,44px)}
+.clock-actions [data-clock-toggle]{min-width:140px}
+.clock-state:empty{display:none}
+.clock[data-state="running"] .clock-state{color:#477b69;font-weight:600}
+.clock[data-state="expired"] .clock-state{color:var(--accent);font-weight:600}
+.meeting-clock .clock-readout{display:block;min-width:185px}
+.meeting-clock .clock-state{display:block;min-width:11ch}
+.meeting-clock .timer{font-size:20px}
+.clock-limit{color:var(--muted);font-size:14px}
+.seq{table-layout:fixed}
+.seq th:first-child{width:26%}
+.seq th:nth-child(2){width:42%}
+.seq-options{display:flex;flex-wrap:wrap;gap:6px}
+.seq-options button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:1000px){.seq-options{flex-direction:column;align-items:stretch}}
+@media(max-width:750px){.cols{grid-template-columns:minmax(0,1fr)}}
+.numeric-input{width:100px;min-height:44px;scroll-margin-block:8rem}
+.numeric-input[aria-invalid="true"]{border-color:var(--accent)}
+.numeric-issue:not(:empty){display:block;color:var(--accent)}
+.task-stack .story,.task-stack .panel>p,.task-stack details{max-inline-size:80ch}
+.task-stack>.watch{margin:0 0 16px}
+.task-stack .panel>.clock.panel{background:#f4f6f3;border:0;border-radius:12px;padding:12px;margin:10px 0}
+.task-stack .task-photo{display:block;width:100%;height:auto}
+.task-stack table{table-layout:fixed;overflow-wrap:anywhere}
+.watch-confirmation{margin-top:10px}
+.watch-confirmation output,.space-times dd{font-weight:600;font-variant-numeric:tabular-nums}
+.space-times{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;max-width:38rem}
+.space-times dd{margin:0}
+@media(pointer:coarse){body:has(.numeric-input:focus) footer{position:static}}
+.entry-confirm{margin:12px 0 0}
+.entry-confirm small:not(:empty),.entry-issue:not(:empty),#completion-error:not(:empty){display:block;margin:8px 0;color:var(--accent)}
+.suspects{display:flex;flex-wrap:wrap;gap:8px;border:1px solid #d5dfd8;border-radius:10px;margin:12px 0;padding:8px}
+.suspects label{display:flex;align-items:center;gap:6px;margin:0;min-height:44px;padding:0 6px}
+.suspects input{width:auto}
+#meetingClock[hidden]{display:none}
+.session-recovery{margin:14px 0}
+.session-recovery input[type=file]{max-width:100%}
+@media print{body>*{display:none!important}body::before{content:"Для сохранения отчёта используйте кнопку «Сохранить PDF» в предпросмотре.";display:block}}
+.scoring-review{table-layout:fixed;margin-top:10px;overflow-wrap:anywhere}
+.scoring-review th,.scoring-review td{font-size:.92em;vertical-align:top}
+.scoring-review th:first-child{width:27%}
+.scoring-review th:nth-child(2){width:20%}
+.expert-purpose li{margin:4px 0}
+.mini-debrief{scroll-margin-top:130px}
+.mini-debrief .mini-card{border-color:#d5dfd8}
+.mini-title{margin-top:0}
+.mini-state,.mini-caption{color:var(--muted);margin:6px 0}
+.mini-hero{display:flex;align-items:center;gap:14px;margin:12px 0 16px;min-width:0}
+.mini-hero svg{width:62px;height:62px;flex:0 0 62px}
+.mini-ring-track{fill:none;stroke:#e6ebe7;stroke-width:5}
+.mini-ring-value{fill:none;stroke:#477b69;stroke-width:5;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.mini-index{display:block;font-size:28px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.mini-index small{font-size:17px;font-weight:500}
+.mini-category{margin:5px 0 0}
+.mini-expert{margin:14px 0 0;padding:8px 12px;border-left:3px solid #ccad87;background:#f5f1e9;border-radius:0 8px 8px 0}
+.mini-pair,.mini-compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.mini-part{min-width:0;padding:12px 14px;border:1px solid #e1e7e2;border-radius:12px;background:#fafbf8}
+.mini-part h3{margin:0 0 8px}
+.mini-part .mini-hero{margin:4px 0 10px}
+.mini-kpis,.mini-data{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,138px),1fr));gap:8px 14px;margin:10px 0}
+.mini-kpis>div,.mini-data>div{min-width:0;overflow-wrap:anywhere}
+.mini-kpis dt,.mini-data dt{color:var(--muted);font-size:14px;line-height:1.35}
+.mini-kpis dd,.mini-data dd{margin:1px 0 0;font-variant-numeric:tabular-nums}
+.mini-kpis dd{font-size:20px;font-weight:650}
+.mini-row{margin:10px 0}
+.mini-row-label{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 12px;line-height:1.35;margin-bottom:5px}
+.mini-row-label strong{font-variant-numeric:tabular-nums}
+.mini-meter,.mini-segments{height:8px;background:#e6ebe7;border-radius:8px;overflow:hidden;display:flex}
+.mini-meter>span,.mini-segments>span{height:100%;display:block;background:#477b69}
+.mini-segments>span{flex:none}
+.mini-segments>.mini-errors{background:#b68d64}
+.mini-segments>.mini-rest,.mini-tiles>.mini-rest{background:#e6ebe7}
+.mini-tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:390px;margin:10px 0}
+.mini-tiles>span{height:9px;background:#477b69;border-radius:3px}
+.mini-criteria{padding:0;margin:8px 0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 14px}
+.mini-criteria li{min-width:0;font-size:14px;line-height:1.4}
+.mini-criteria strong{display:block;font-weight:650}
+.mini-criterion-state{display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:#f2f1ed}
+.mini-credited{background:#e5eee7}
+.mini-details{margin:13px 0 0;border-top:1px solid #e1e7e2}
+.mini-details>summary{box-sizing:border-box;min-height:44px;padding:10px 0}
+.mini-details>summary:focus-visible{outline:2px solid #477b69;outline-offset:2px}
+.mini-detail-group+ .mini-detail-group{border-top:1px solid #edf0eb;padding-top:9px}
+.mini-detail-group h3{margin:8px 0}
+.mini-notes{display:flex;gap:5px 7px;flex-wrap:wrap;list-style:none;padding:0}
+.mini-notes li{font-size:14px;background:#eef2ed;border-radius:8px;padding:4px 8px;overflow-wrap:anywhere}
+.mini-reasons{margin:7px 0;padding-left:20px}
+.mini-reasons li{margin:3px 0}
+.mini-debrief :is(p,h2,h3){overflow-wrap:anywhere}
+.mini-bar-hint{display:block;margin-top:3px;line-height:1.25}
+.mini-card:has(.mini-details[open]) [data-mini-primary] .mini-expert{display:none}
+.brain-profile{min-width:0;margin-top:9px}
+.brain-profile h1,.brain-profile h2,.brain-profile h3,.brain-profile h4,.brain-profile h5{letter-spacing:normal;overflow-wrap:anywhere}
+.brain-profile h2{margin:0 0 12px;font-size:clamp(21px,2.8vw,25px)}
+.brain-profile h3{margin:18px 0 6px;font-size:18px}
+.brain-profile h4,.brain-profile h5{margin:0 0 7px;font-size:16px}
+.brain-profile .panel{min-width:0;border-color:#dce4dc}
+.brain-profile .panel p:last-child{margin-bottom:0}
+.profile-hero{padding:clamp(24px,5vw,52px);color:#f4f8f3;background:linear-gradient(132deg,#213e36,#386456);border-radius:18px;overflow-wrap:anywhere}
+.profile-hero .profile-brand{margin:0 0 6px;color:#d4e5d9;font-weight:650;font-size:15px;letter-spacing:.065em}
+.profile-hero h1{margin:0;color:inherit;font-weight:720;font-size:clamp(32px,5.5vw,57px);line-height:1.06}
+.profile-client{margin:15px 0 0;font-weight:620;font-size:clamp(19px,3vw,27px)}
+.profile-meta{display:flex;flex-wrap:wrap;gap:6px 18px;color:#dcebe0;font-size:15px}
+.profile-meta:not(:empty){margin-top:9px}
+.profile-meta span[hidden]{display:none}
+.profile-counts .mini-kpis{margin:0}
+.profile-counts .mini-kpis>div{padding:4px 0}
+.profile-counts .mini-kpis dd{color:#2b5649;font-size:clamp(21px,3vw,29px)}
+.profile-request,.profile-context p,.profile-text{white-space:pre-wrap;overflow-wrap:anywhere}
+.profile-overview{display:grid;gap:14px;align-items:start;grid-template-columns:minmax(0,1fr);margin:16px 0}
+.profile-overview>.panel{margin:0}
+.profile-map .profile-radar{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.profile-gridline{fill:none;stroke:#d2ded5;stroke-width:1.2}
+.profile-axis-label{font-size:16.5px;font-weight:650;fill:#2b4c40}
+.profile-scale-label{fill:#5c6f64;font-size:11.5px;paint-order:stroke;stroke:#fff;stroke-width:2.3px}
+.profile-radar-fill{fill:#659783;fill-opacity:.22;stroke:#34735d;stroke-width:2.5;stroke-linejoin:round}
+.profile-radar-segment{fill:none;stroke:#34735d;stroke-width:2.5;stroke-linecap:round}
+.profile-marker-full{fill:#346e5b;stroke:#fff;stroke-width:1.2}
+.profile-marker-partial{fill:#fff;stroke:#346e5b;stroke-width:2}
+.profile-legend{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:4px 0 14px;color:#4e655b;font-size:14px}
+.profile-legend>span{display:inline-flex;align-items:center;gap:8px}
+.profile-legend i{width:10px;height:10px;border:2px solid #346e5b;flex:none}
+.profile-legend-full{background:#346e5b;border-radius:50%}
+.profile-legend-partial{transform:rotate(45deg)}
+.profile-disclaimer,.profile-empty{padding:12px 14px;border-radius:10px;background:#edf4ef;color:#35574b;font-size:15px}
+.profile-empty{margin:14px 0}
+.profile-directions{min-width:0}
+.profile-directions>h2{margin:0 0 10px}
+.profile-axis{min-width:0;background:#fff;border:1px solid #dbe4db;border-radius:12px;margin:0 0 8px;overflow-wrap:anywhere}
+.profile-axis>summary{position:relative;display:block;min-height:44px;padding:13px 36px 13px 14px;list-style:none;cursor:pointer}
+.profile-axis>summary::-webkit-details-marker{display:none}
+.profile-axis>summary::after{content:"";position:absolute;right:16px;top:21px;width:7px;height:7px;border-right:2px solid #477b69;border-bottom:2px solid #477b69;transform:rotate(45deg)}
+.profile-axis[open]>summary::after{transform:rotate(225deg)}
+.profile-axis>summary:focus-visible,.profile-technical>summary:focus-visible{outline:2px solid #477b69;outline-offset:2px;border-radius:10px}
+.profile-axis-header{display:flex;justify-content:space-between;align-items:baseline;gap:8px 14px}
+.profile-axis-number{font-size:22px;font-weight:710;line-height:1.1;color:#285346;white-space:nowrap;font-variant-numeric:tabular-nums}
+.profile-axis-category,.profile-axis-coverage{display:block;color:#4b6259;font-size:14px;line-height:1.4}
+.profile-axis .mini-meter{display:block;height:5px;margin:7px 0 5px}
+.profile-axis-content{padding:0 14px 16px;border-top:1px solid #e7ede7}
+.profile-callout{background:#eef4ef;border-radius:9px;padding:10px 12px;color:#36584c}
+.profile-sources{padding-left:20px;font-size:15px}
+.profile-sources li{margin:4px 0}
+.profile-sources span{color:#4e645a}
+.profile-analysis,.profile-self-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:9px 14px}
+.profile-facts{min-width:0;border:1px solid #e5ece5;background:#fbfcfa;border-radius:10px;padding:10px}
+.profile-facts .profile-facts{border:0;border-radius:0;padding:0}
+.profile-group-stages>.profile-facts+.profile-facts{border-top:1px solid #e5ece5;padding-top:9px;margin-top:9px}
+.profile-facts .mini-data{gap:5px 8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}
+.profile-facts .mini-data dd{font-size:15px}
+.profile-education{margin-top:14px;padding:0 12px 12px;border:1px solid #e5ece5;border-radius:10px}
+.profile-education p,.profile-education li{font-size:16px}
+.profile-observation{margin:10px 0 0;padding:8px 0;border-top:1px solid #e5ece5}
+.profile-observation .mini-expert{margin:4px 0;font-size:15px}
+.profile-self-grid .mini-row-label span{min-width:0;overflow-wrap:anywhere}
+.profile-editors textarea{min-height:150px;font-size:18px;resize:vertical;scroll-margin-block:9rem;max-width:100%}
+.profile-review-state{font-weight:690;color:#285346;margin-bottom:5px}
+#profile-review-message{margin-top:5px}
+.profile-error{color:var(--accent)}
+.profile-error:empty{display:none}
+.profile-technical>summary,.brain-profile .session-recovery>summary{min-height:44px;padding:9px 0;cursor:pointer}
+@media(min-width:1100px){.profile-overview{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+@media(pointer:coarse){body:has(.profile-editors textarea:focus) footer{position:static}}
+
+/* Шрифты отчёта · SIL Open Font License 1.1
+Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2018 The Manrope Project Authors (https://github.com/googlefonts/manrope)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url(./assets/fonts/cormorant-garamond-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url(./assets/fonts/cormorant-garamond-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url(./assets/fonts/cormorant-garamond-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Cormorant Garamond';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: block;
+  src: url(./assets/fonts/cormorant-garamond-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(./assets/fonts/manrope-cyrillic-ext.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(./assets/fonts/manrope-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(./assets/fonts/manrope-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: block;
+  src: url(./assets/fonts/manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+body.bf-report-open > :not(.bf-report-preview) { display: none !important; }
+.bf-report-preview {
+  min-height: 100vh;
+  background: #ECE8E5;
+  color: #292022;
+  font: 400 16px/1.4 Manrope, Arial, sans-serif;
+}
+.bf-report-preview .bf-report-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  background: white;
+  border-bottom: 1px solid #D8BDB1;
+  padding: 10px max(16px, calc((100% - 230mm) / 2));
+}
+.bf-report-preview .bf-report-toolbar strong { font-size: 17px; }
+.bf-report-preview .bf-report-toolbar p { margin: 2px 0 0; color: #805C4E; }
+.bf-report-preview .bf-report-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.bf-report-preview .bf-report-actions button,
+.bf-report-open-file {
+  min-height: 44px;
+  font: 700 14px/1.2 Manrope, Arial, sans-serif;
+}
+.bf-report-open-file {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  color: #521F2C;
+  text-decoration: none;
+  border: 1px solid #D8BDB1;
+  border-radius: 8px;
+}
+.bf-report-preview [hidden] { display: none !important; }
+.bf-report-preview [data-bf-save]:enabled { color: white; background: #521F2C; border-color: #521F2C; }
+.bf-report-preview :is(a,button):focus-visible { outline: 2px solid #521F2C; outline-offset: 3px; }
+.bf-report-preview [data-bf-status], .bf-report-preview .bf-report-edit { flex-basis:100%; }
+.bf-report-preview [data-bf-status]:empty { display:none; }
+.bf-report-preview .bf-report-edit summary { color: #521F2C; cursor: pointer; }
+.bf-report-preview .bf-report-edit form { display: grid; gap: 8px; padding-block: 8px; }
+.bf-report-preview .bf-report-edit label { display: grid; gap: 3px; }
+.bf-report-preview .bf-report-pages { margin: 0; padding: 18px 12px 28px; }
+.bf-report-preview .bf-report-sheet {
+  display: block;
+  width: min(100%, 210mm);
+  height: auto;
+  margin: 0 auto 16px;
+  box-shadow: 0 3px 16px #29202220;
+}
+@media print {
+  .bf-report-preview { display: none !important; }
+}
